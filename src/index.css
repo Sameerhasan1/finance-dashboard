@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Dark mode (default) ── */
+:root {
+  --bg-primary:   #0b0d14;
+  --bg-card:      #13161f;
+  --bg-hover:     #1a1d2b;
+  --border:       #232636;
+  --border-accent:#2e3348;
+  --text-primary: #e8eaf0;
+  --text-secondary:#8b90a7;
+  --text-muted:   #555870;
+  --green:        #00d97e;
+  --green-dim:    rgba(0,217,126,0.12);
+  --red:          #ff5c7c;
+  --red-dim:      rgba(255,92,124,0.12);
+  --blue:         #4c9aff;
+  --orange:       #f97316;
+  --yellow:       #fbbf24;
+  --shadow:       0 1px 3px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+}
+
+/* ── Light mode — toggled by adding class="light" on <html> ── */
+html.light {
+  --bg-primary:   #eef0f8;
+  --bg-card:      #ffffff;
+  --bg-hover:     #f5f6fc;
+  --border:       #e0e3f0;
+  --border-accent:#cdd1e8;
+  --text-primary: #1a1d2e;
+  --text-secondary:#5a6080;
+  --text-muted:   #9098b8;
+  --green-dim:    rgba(0,217,126,0.10);
+  --red-dim:      rgba(255,92,124,0.10);
+  --shadow:       0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s, color 0.25s;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+/* Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.25s;
+}
+.card:hover { border-color: var(--border-accent); }
+
+/* Pill filter buttons */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+  background: var(--bg-card); color: var(--text-secondary);
+}
+.pill:hover { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+/* Inputs */
+input, select, textarea {
+  background: var(--bg-primary); border: 1px solid var(--border);
+  color: var(--text-primary); border-radius: 10px; padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px;
+  outline: none; transition: border-color 0.2s, background 0.25s; width: 100%;
+}
+input:focus, select:focus { border-color: var(--green); }
+input::placeholder { color: var(--text-muted); }
+select option { background: var(--bg-card); color: var(--text-primary); }
+
+/* Modals */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.65);
+  backdrop-filter: blur(4px); display: flex; align-items: center;
+  justify-content: center; z-index: 50; animation: fadeIn .2s ease;
+}
+.modal-box {
+  background: var(--bg-card); border: 1px solid var(--border-accent);
+  border-radius: 20px; padding: 28px; width: 90%; max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3); animation: slideIn .25s ease;
+}
+
+/* Mobile bottom nav */
+.mobile-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--bg-card); border-top: 1px solid var(--border);
+  display: flex; z-index: 40; padding: 8px 0 14px;
+  transition: background 0.25s;
+}
+
+/* Animations */
+@keyframes fadeIn  { from{opacity:0}        to{opacity:1} }
+@keyframes slideIn { from{opacity:0;transform:translateY(-14px) scale(.97)} to{opacity:1;transform:none} }
+@keyframes fadeUp  { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+
+.fade-up { animation: fadeUp .4s ease-out forwards; }
+.skeleton { background: linear-gradient(90deg,var(--border) 25%,var(--border-accent) 50%,var(--border) 75%); background-size:200% 100%; animation:shimmer 1.5s infinite; border-radius:8px; }
