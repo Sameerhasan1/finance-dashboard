@@ -1,0 +1,6 @@
+user.name=Sameer Hasan
+user.email=shasan@aortem.io
+user.signinkey=583342D08DC8D0A1
+user.signingkey=583342D08DC8D0A1
+commit.gpgsign=true
+gpg.program=C:/Program Files (x86)/GnuPG/bin/gpg.exe
